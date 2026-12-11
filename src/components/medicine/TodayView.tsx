@@ -115,12 +115,12 @@ export default function TodayView({ medicines, logs, now, date, onDate, onMark, 
                       title="Change the time taken"
                       aria-label={m?.at ? `Taken at ${m.at}. Change the time` : "Add the time taken"}
                       onClick={() => openEdit(d.key, m?.at, d.time)}
-                      className="group inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-1 text-sm text-muted underline decoration-dotted underline-offset-4 hover:text-ink focus-visible:text-ink"
+                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:bg-bg"
                     >
                       {m?.at ?? "Add time"}
-                      <span aria-hidden="true" className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                        {"\u270E"}
-                      </span>
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+                      </svg>
                     </button>
                   )}
                 </div>
