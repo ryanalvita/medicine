@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MedicineLog from "../components/medicine/MedicineLog";
+---
+
+<BaseLayout
+  title="Your Medicine Log: Mark Doses and See Your Adherence"
+  description="Mark each dose as taken or skipped, see your adherence on a calendar, and download your history. Free, saved to your Google account."
+>
+  <section class="page pt-8 pb-4 md:pt-14">
+    <h1 class="text-4xl leading-[1.08] font-bold md:text-6xl">Your medicine <span class="highlight">log</span></h1>
+    <p class="mt-4 max-w-xl text-lg text-muted">Tap each dose when you take it. Your overview fills in as you go.</p>
+  </section>
+  <section id="tool" class="page pt-4 pb-20">
+    <MedicineLog client:only="react">
+      <div slot="fallback" aria-busy="true" class="min-h-[36rem] rounded-2xl border border-line bg-card"></div>
+    </MedicineLog>
+  </section>
+</BaseLayout>

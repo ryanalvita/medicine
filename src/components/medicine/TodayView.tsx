@@ -1,0 +1,118 @@
+import type { Logs, Mark, Medicine, Now } from "../../lib/medicine/types";
+import { addDays } from "../../lib/medicine/dates";
+import { dosesOn, statusOf } from "../../lib/medicine/schedule";
+import { streaks } from "../../lib/medicine/stats";
+import { STATUS_BADGE, STATUS_LABEL } from "./status";
+
+interface Props {
+  medicines: Medicine[];
+  logs: Logs;
+  now: Now;
+  date: string;
+  onDate: (date: string) => void;
+  onMark: (date: string, key: string, mark: Mark | null) => void;
+  onGoMedicines: () => void;
+}
+
+const prettyDate = (iso: string, today: string) => {
+  const label = new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+  if (iso === today) return `Today, ${label}`;
+  if (iso === addDays(today, -1)) return `Yesterday, ${label}`;
+  return label;
+};
+
+export default function TodayView({ medicines, logs, now, date, onDate, onMark, onGoMedicines }: Props) {
+  const doses = dosesOn(medicines, date);
+  const earliest = medicines.reduce((a, m) => (m.start < a ? m.start : a), now.date);
+  const rows = doses.map((d) => ({ d, status: statusOf(d, date, logs, now) }));
+  const takenCount = rows.filter((r) => r.status === "taken").length;
+  const { current } = streaks(medicines, logs, now);
+  const isToday = date === now.date;
+  // Past marks do not get a time. Today's get the time they were tapped.
+  const mark = (key: string, s: "t" | "s") => onMark(date, key, isToday ? { s, at: now.time } : { s });
+
+  if (medicines.length === 0) {
+    return (
+      <div className="rounded-2xl border border-line bg-card p-6">
+        <h2 className="text-xl font-bold">Add your first medicine</h2>
+        <p className="mt-2 text-muted">Add a medicine and the times you take it. Each dose then shows up here to tap.</p>
+        <button type="button" onClick={onGoMedicines} className="btn btn-primary mt-4 min-h-12">
+          Add a medicine
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" aria-label="Previous day" disabled={date <= earliest} onClick={() => onDate(addDays(date, -1))} className="btn btn-ghost min-h-12 min-w-12 px-0 disabled:opacity-30">
+          {"←"}
+        </button>
+        <input
+          type="date"
+          aria-label="Day"
+          value={date}
+          min={earliest}
+          max={now.date}
+          onChange={(e) => e.target.value && onDate(e.target.value)}
+          className="field min-w-0 flex-1"
+        />
+        <button type="button" aria-label="Next day" disabled={date >= now.date} onClick={() => onDate(addDays(date, 1))} className="btn btn-ghost min-h-12 min-w-12 px-0 disabled:opacity-30">
+          {"→"}
+        </button>
+        {!isToday && (
+          <button type="button" onClick={() => onDate(now.date)} className="btn btn-ghost min-h-12">
+            Today
+          </button>
+        )}
+      </div>
+
+      <div>
+        <h2 className="text-2xl font-bold">{prettyDate(date, now.date)}</h2>
+        <p className="mt-1 text-muted">
+          {rows.length === 0 ? "Nothing to take this day." : `${takenCount} of ${rows.length} taken.`}
+          {isToday && current > 0 && ` ${current}-day streak.`}
+        </p>
+      </div>
+
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {rows.map(({ d, status }) => {
+          const m = logs[date]?.[d.key];
+          const decided = status === "taken" || status === "skipped";
+          return (
+            <li key={d.key} className="rounded-2xl border border-line bg-card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-muted">{d.time}</p>
+                  <p className="text-lg font-bold break-words">{d.name}</p>
+                  {d.dose && <p className="text-muted break-words">{d.dose}</p>}
+                </div>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${STATUS_BADGE[status]}`}>
+                  {STATUS_LABEL[status]}
+                  {m?.at ? ` ${m.at}` : ""}
+                </span>
+              </div>
+              <div className="mt-3 flex gap-3">
+                {decided ? (
+                  <button type="button" onClick={() => onMark(date, d.key, null)} className="btn btn-ghost min-h-12 flex-1">
+                    Undo
+                  </button>
+                ) : (
+                  <>
+                    <button type="button" onClick={() => mark(d.key, "t")} className="btn btn-primary min-h-12 flex-1">
+                      Taken
+                    </button>
+                    <button type="button" onClick={() => mark(d.key, "s")} className="btn btn-ghost min-h-12 flex-1">
+                      Skip
+                    </button>
+                  </>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
