@@ -1,8 +1,8 @@
 // Google sign-in and per-user data in Firebase. Framework-free, so it can move into site-template later.
 // Data lives at users/{uid}/sites/{siteId}, one document per user per site. firestore.rules keeps it private.
 import { initializeApp } from "firebase/app";
-import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signOut as fbSignOut, type User } from "firebase/auth";
-import { doc, getDoc, getFirestore, serverTimestamp, setDoc } from "firebase/firestore";
+import { GoogleAuthProvider, connectAuthEmulator, getAuth, onAuthStateChanged, signInWithPopup, signOut as fbSignOut, type User } from "firebase/auth";
+import { connectFirestoreEmulator, doc, getDoc, getFirestore, serverTimestamp, setDoc } from "firebase/firestore";
 
 const app = initializeApp({
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
@@ -11,6 +11,12 @@ const app = initializeApp({
 });
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// Local development without a real Google account: see "Develop without Google" in README.md.
+if (import.meta.env.DEV && import.meta.env.PUBLIC_USE_EMULATOR) {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+}
 
 // Remembers whether someone is signed in (no name or data), so the header can show the right
 // button before Firebase loads. The inline script in BaseLayout.astro reads it.
