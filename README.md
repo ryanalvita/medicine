@@ -23,13 +23,10 @@ npm run verify         # checks dist/ (SEO, JSON-LD, sitemap, em dashes)
 
 ### Develop without Google
 
-The Firebase emulators give a fake sign-in and a throwaway database, so no real account or data is involved (needs Java 21 or newer):
-
 ```
-npx firebase-tools emulators:start --only auth,firestore --project demo-medicine   # terminal 1
-PUBLIC_USE_EMULATOR=1 npm run dev                                                   # terminal 2
+PUBLIC_DEV_USER=1 npm run dev
 ```
 
-Click "Sign in with Google", then "Add new account" and "Auto-generate user information". Data is wiped when the emulators stop. `firestore.rules` is enforced, so the privacy rule is tested too. The flag only works in `npm run dev`, never in a build.
+"Sign in with Google" then signs in a fake user at once, and the data is kept in this browser's `localStorage` (keys `dev:*`, cleared by deleting site data). It does not use Firebase, so `firestore.rules` and the real saving are not tested. It only works in `npm run dev`, never in a build.
 
 The logic lives in `src/lib/medicine/` and the interface in `src/components/medicine/`.
