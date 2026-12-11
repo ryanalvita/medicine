@@ -43,7 +43,11 @@ export default function MedicineLog() {
       await signIn();
     } catch (err) {
       // Closing the popup is not an error worth showing.
-      if ((err as { code?: string }).code !== "auth/popup-closed-by-user") setSignInError(true);
+      const code = (err as { code?: string }).code;
+      if (code !== "auth/popup-closed-by-user") {
+        console.error("Sign-in failed:", code ?? err);
+        setSignInError(true);
+      }
     }
   }
 
