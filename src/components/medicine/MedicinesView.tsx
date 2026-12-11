@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import TimeField from "./TimeField";
 import type { Logs, Medicine, Now } from "../../lib/medicine/types";
 import { isIso, isTime } from "../../lib/medicine/dates";
 import { archiveEnd, changeTimes } from "../../lib/medicine/schedule";
@@ -109,7 +110,7 @@ export default function MedicinesView({ medicines, logs, now, onSave }: Props) {
                 {times.length === 0 && <li className="text-muted">No times yet.</li>}
               </ul>
               <div className="flex gap-2">
-                <input type="time" aria-label="Time to add" className="field min-w-0 flex-1" value={timeInput} onChange={(e) => setTimeInput(e.target.value)} />
+                <TimeField label="Time to add" value={timeInput} onChange={setTimeInput} className="min-w-0 flex-1" />
                 <button type="button" onClick={addTime} className="btn btn-ghost min-h-12">
                   Add time
                 </button>
