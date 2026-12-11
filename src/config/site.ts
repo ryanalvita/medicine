@@ -2,7 +2,7 @@
 // The list of all tools is shared and lives in src/config/tools.ts.
 
 export const SITE = {
-  name: "Medicine Log",
+  name: "Medicine", // the subdomain words: navbar, "More tools" and og:site_name all use it
   url: "https://medicine.ryanalvita.com", // no trailing slash
   title: "Medicine Log: Medication Tracker with Adherence Calendar",
   description:

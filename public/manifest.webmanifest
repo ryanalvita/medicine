@@ -1,5 +1,5 @@
 {
-  "name": "Medicine Log",
+  "name": "Medicine",
   "short_name": "Medicine",
   "description": "Mark each dose as taken or skipped and see your adherence over time.",
   "start_url": "/log/",
