@@ -1,0 +1,22 @@
+---
+// Plain HTML, so the header never waits for Firebase. The "signed-in" class on <html> picks the button
+// (set before paint from localStorage, then kept up to date by src/lib/account.ts).
+// Sign in goes to the log, which has the Google sign-in; Firebase only loads here when you sign out.
+const size = "min-h-10 px-4 py-2 text-[0.9375rem]";
+---
+
+<a href="/log/" class={`btn btn-primary ${size} signed-in:hidden`}>Sign in</a>
+<button type="button" data-sign-out class={`btn btn-ghost ${size} hidden signed-in:inline-flex`}>Sign out</button>
+
+<script>
+  document.querySelector<HTMLButtonElement>("[data-sign-out]")?.addEventListener("click", async (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    button.disabled = true;
+    try {
+      const { signOut } = await import("../lib/account");
+      await signOut();
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

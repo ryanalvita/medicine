@@ -1,0 +1,48 @@
+---
+import Steps from "./Steps.astro";
+
+const features = [
+  { name: "One tap per dose", text: "Each dose of the day is a card with Taken and Skip. Forgot yesterday? Go back a day and fix it." },
+  { name: "See the pattern", text: "A calendar colored by day, adherence for the last 7, 30 and 90 days, streaks, and a list of missed doses." },
+  { name: "Every device", text: "Your log is saved to your Google account, so your phone and your laptop show the same thing." },
+];
+const steps = [
+  { t: "Add your medicines", d: "Name, an optional dose such as 500 mg, and the times of day you take it." },
+  { t: "Tap each dose", d: "Mark it Taken or Skip when the time comes. Your calendar app can still do the reminding." },
+  { t: "Check the overview", d: "See which days were complete, which doses were missed and how your streak is going." },
+];
+---
+
+<section class="page pt-6 pb-16" aria-labelledby="features-title">
+  <h2 id="features-title" class="mb-6 text-4xl leading-tight font-bold">
+    A simple log, <span class="highlight">clear overview</span>
+  </h2>
+  <div class="grid gap-4 md:grid-cols-3">
+    {
+      features.map((f) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <h3 class="text-xl font-bold">{f.name}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{f.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<Steps items={steps} />
+
+<section class="page pb-16" aria-labelledby="private-title">
+  <div class="max-w-3xl rounded-2xl border border-line bg-card p-6 md:p-8">
+    <h2 id="private-title" class="text-2xl font-bold">Your log stays private to you</h2>
+    <p class="mt-3 leading-relaxed text-muted">
+      Sign in with Google and your log is saved to your account, where only you can read it. No ads or tracking, and you can download everything as a CSV file whenever you like.
+    </p>
+    <p class="mt-3 leading-relaxed text-muted">
+      This tool records what you tap. It does not send reminders and it is not medical advice.
+      <a href="/faq/#medical-advice" class="font-semibold">Read more in the FAQ</a>.
+    </p>
+    <div class="mt-6">
+      <a href="/log/" class="btn btn-primary">Open your log</a>
+    </div>
+  </div>
+</section>

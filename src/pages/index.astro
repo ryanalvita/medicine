@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Landing from "../components/Landing.astro";
+import FAQSection from "../components/FAQSection.astro";
+import { webAppJsonLd } from "../lib/seo";
+---
+
+<BaseLayout jsonLd={[webAppJsonLd()]}>
+  <Hero />
+  <Landing />
+  <FAQSection />
+</BaseLayout>
