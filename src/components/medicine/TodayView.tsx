@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import type { Logs, Mark, Medicine, Now } from "../../lib/medicine/types";
 import { addDays } from "../../lib/medicine/dates";
 import { dosesOn, statusOf } from "../../lib/medicine/schedule";
 import { streaks } from "../../lib/medicine/stats";
+import TimeField from "./TimeField";
 import { STATUS_BADGE, STATUS_LABEL } from "./status";
 
 interface Props {
@@ -22,6 +24,11 @@ const prettyDate = (iso: string, today: string) => {
 };
 
 export default function TodayView({ medicines, logs, now, date, onDate, onMark, onGoMedicines }: Props) {
+  // The dose whose "taken at" time is being edited, and the time in the editor.
+  const [editKey, setEditKey] = useState<string | null>(null);
+  const [editTime, setEditTime] = useState("08:00");
+  const [editError, setEditError] = useState("");
+  useEffect(() => setEditKey(null), [date]);
   const doses = dosesOn(medicines, date);
   const earliest = medicines.reduce((a, m) => (m.start < a ? m.start : a), now.date);
   const rows = doses.map((d) => ({ d, status: statusOf(d, date, logs, now) }));
@@ -30,6 +37,18 @@ export default function TodayView({ medicines, logs, now, date, onDate, onMark, 
   const isToday = date === now.date;
   // Past marks do not get a time. Today's get the time they were tapped.
   const mark = (key: string, s: "t" | "s") => onMark(date, key, isToday ? { s, at: now.time } : { s });
+
+  const openEdit = (key: string, at?: string, fallback?: string) => {
+    setEditKey(key);
+    setEditTime(at ?? (isToday ? now.time : fallback ?? "08:00"));
+    setEditError("");
+  };
+  const saveEdit = () => {
+    if (!editKey) return;
+    if (isToday && editTime > now.time) return setEditError("That time is in the future.");
+    onMark(date, editKey, { s: "t", at: editTime });
+    setEditKey(null);
+  };
 
   if (medicines.length === 0) {
     return (
@@ -93,11 +112,37 @@ export default function TodayView({ medicines, logs, now, date, onDate, onMark, 
                   {m?.at ? ` ${m.at}` : ""}
                 </span>
               </div>
-              <div className="mt-3 flex gap-3">
+              {editKey === d.key && (
+                <div className="mt-3 flex flex-col gap-2">
+                  <span className="font-semibold">Taken at</span>
+                  <TimeField label="Taken at" value={editTime} onChange={setEditTime} />
+                  {editError && (
+                    <p role="alert" className="text-base">
+                      {editError}
+                    </p>
+                  )}
+                  <div className="flex gap-3">
+                    <button type="button" onClick={saveEdit} className="btn btn-primary min-h-12 flex-1">
+                      Save time
+                    </button>
+                    <button type="button" onClick={() => setEditKey(null)} className="btn btn-ghost min-h-12 flex-1">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div className={`mt-3 flex gap-3 ${editKey === d.key ? "hidden" : ""}`}>
                 {decided ? (
-                  <button type="button" onClick={() => onMark(date, d.key, null)} className="btn btn-ghost min-h-12 flex-1">
-                    Undo
-                  </button>
+                  <>
+                    {status === "taken" && (
+                      <button type="button" onClick={() => openEdit(d.key, m?.at, d.time)} className="btn btn-ghost min-h-12 flex-1">
+                        Change time
+                      </button>
+                    )}
+                    <button type="button" onClick={() => onMark(date, d.key, null)} className="btn btn-ghost min-h-12 flex-1">
+                      Undo
+                    </button>
+                  </>
                 ) : (
                   <>
                     <button type="button" onClick={() => mark(d.key, "t")} className="btn btn-primary min-h-12 flex-1">

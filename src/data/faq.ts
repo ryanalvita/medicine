@@ -21,7 +21,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "how-to-log",
     q: "How do I log a dose?",
-    a: "Add a medicine with the times of day you take it. Each dose then appears on the Today tab. Press Taken when you take it, or Skip if you decide not to. Press Undo to take a mark back. Use the arrows or the date to go to an earlier day and fix it.",
+    a: "Add a medicine with the times of day you take it. Each dose then appears on the Today tab. Press Taken when you take it, or Skip if you decide not to. Taken saves the current time; press Change time if you took it at another time. Press Undo to take a mark back. Use the arrows or the date to go to an earlier day and fix it.",
   },
   {
     id: "missed",
