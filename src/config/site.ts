@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "Medicine", // the subdomain words: navbar, "More tools" and og:site_name all use it
-  url: "https://medicine.ryanalvita.com", // no trailing slash
+  url: "https://medicine.trixig.com", // no trailing slash
   title: "Medicine Log: Medication Tracker with Adherence Calendar",
   description:
     "Free medicine log. Tap each dose as taken or skipped, then see your adherence, streaks and missed doses on a calendar. Sign in with Google.",

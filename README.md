@@ -1,6 +1,6 @@
 # Medicine Log
 
-A free web tool to keep track of whether you take your medicine. Add your medicines and the times of day, tap each dose as Taken or Skip, and see adherence, streaks and missed doses over time. Live at https://medicine.ryanalvita.com.
+A free web tool to keep track of whether you take your medicine. Add your medicines and the times of day, tap each dose as Taken or Skip, and see adherence, streaks and missed doses over time. Live at https://medicine.trixig.com.
 
 - Mobile first: large buttons, one tap per dose, installable to the home screen (web manifest and a no-cache service worker).
 - Users sign in with Google (Firebase Auth). Data is stored per user in Firestore: the medicines at `users/{uid}/sites/medicine` and the dose marks in one document per year at `users/{uid}/sites/medicine-<year>`. `firestore.rules` lets each user read and write only their own data (it is the same rule as Blood Test Log). No analytics.

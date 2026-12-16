@@ -6,17 +6,17 @@ import { SITE } from "./site";
 export const TOOLS = [
   {
     name: "Windrose",
-    href: "https://windrose.ryanalvita.com",
+    href: "https://windrose.trixig.com",
     description: "Wind rose plot generator from CSV",
   },
   {
     name: "Bank PDF to Sheet",
-    href: "https://bankpdftosheet.ryanalvita.com",
+    href: "https://bankpdftosheet.trixig.com",
     description: "PDF statements to spreadsheet",
   },
   {
     name: "Blood Test",
-    href: "https://bloodtest.ryanalvita.com",
+    href: "https://bloodtest.trixig.com",
     description: "Track glucose, cholesterol and uric acid",
   },
   {
@@ -26,7 +26,7 @@ export const TOOLS = [
   },
   {
     name: "Medicine",
-    href: "https://medicine.ryanalvita.com",
+    href: "https://medicine.trixig.com",
     description: "Track whether you take your medicine",
   },
   {
